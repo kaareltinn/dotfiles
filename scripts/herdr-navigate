@@ -1,0 +1,26 @@
+#!/bin/sh
+# Smart pane switching between herdr panes and Vim splits (vim-tmux-navigator style).
+# Bound to ctrl+h/j/k/l in ~/.config/herdr/config.toml. When the active pane runs Vim,
+# the key is forwarded so Vim can move between its own splits (and hand off back to
+# herdr at the edge); otherwise herdr moves focus itself.
+#
+# Usage: herdr-navigate left|down|up|right
+
+direction="$1"
+herdr="${HERDR_BIN_PATH:-herdr}"
+pane="$HERDR_ACTIVE_PANE_ID"
+
+case "$direction" in
+  left) key="ctrl+h" ;;
+  down) key="ctrl+j" ;;
+  up) key="ctrl+k" ;;
+  right) key="ctrl+l" ;;
+  *) echo "usage: herdr-navigate left|down|up|right" >&2; exit 1 ;;
+esac
+
+if "$herdr" pane process-info --pane "$pane" \
+  | jq -e '[.result.process_info.foreground_processes[] | .name, .argv0] | any(test("^(n?vim|vimdiff|view)$"))' >/dev/null; then
+  "$herdr" pane send-keys "$pane" "$key"
+else
+  "$herdr" pane focus --direction "$direction" --pane "$pane"
+fi

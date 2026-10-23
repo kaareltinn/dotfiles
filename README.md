@@ -8,4 +8,6 @@ ln -sv ~/dotfiles/claude/CLAUDE.md ~/.claude/CLAUDE.md
 ln -sv ~/dotfiles/claude/commands ~/.claude/commands
 ln -sv ~/dotfiles/claude/scripts ~/.claude/scripts
 ln -sv ~/dotfiles/tmuxinator/ ~/.config/tmuxinator
+ln -sv ~/dotfiles/herdr/config.toml ~/.config/herdr/config.toml
+ln -sv ~/dotfiles/scripts/herdr-navigate ~/bin/herdr-navigate
 ```

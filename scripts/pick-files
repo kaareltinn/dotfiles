@@ -39,9 +39,14 @@ for cmd in fzf fd bat; do
   fi
 done
 
-# Get tmux pane info
-pane_dir=$(tmux display-message -p '#{pane_current_path}')
-pane_id=$(tmux display-message -p '#{pane_id}')
+# Get pane info (herdr popup or tmux popup)
+if [ -n "$HERDR_ACTIVE_PANE_ID" ]; then
+  pane_dir="$HERDR_ACTIVE_PANE_CWD"
+  pane_id="$HERDR_ACTIVE_PANE_ID"
+else
+  pane_dir=$(tmux display-message -p '#{pane_current_path}')
+  pane_id=$(tmux display-message -p '#{pane_id}')
+fi
 cd "$pane_dir" || exit
 git_root=$(git rev-parse --show-toplevel)
 
@@ -73,7 +78,11 @@ selected_files=$(
 
 if [ -n "$selected_files" ]; then
   files_oneline=$(echo "$selected_files" | tr '\n' ' ' | sed 's/ $//')
-  tmux send-keys -t "$pane_id" "$files_oneline"
+  if [ -n "$HERDR_ACTIVE_PANE_ID" ]; then
+    "${HERDR_BIN_PATH:-herdr}" pane send-text "$pane_id" "$files_oneline" >/dev/null
+  else
+    tmux send-keys -t "$pane_id" "$files_oneline"
+  fi
 else
   echo "No files were selected"
   exit 0

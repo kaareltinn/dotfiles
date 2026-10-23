@@ -1,0 +1,49 @@
+onboarding = false
+
+[keys]
+prefix = "ctrl+a"
+# prefix+g is taken by the file picker below
+goto = "prefix+space"
+
+[[keys.command]]
+key = "prefix+g"
+type = "popup"
+command = "$HOME/bin/pick-files"
+description = "pick git files into pane"
+width = "80%"
+height = "80%"
+
+# Smart pane switching with awareness of Vim splits (see ~/bin/herdr-navigate)
+[[keys.command]]
+key = "ctrl+h"
+type = "shell"
+command = "$HOME/bin/herdr-navigate left"
+description = "focus pane left (vim-aware)"
+
+[[keys.command]]
+key = "ctrl+j"
+type = "shell"
+command = "$HOME/bin/herdr-navigate down"
+description = "focus pane down (vim-aware)"
+
+[[keys.command]]
+key = "ctrl+k"
+type = "shell"
+command = "$HOME/bin/herdr-navigate up"
+description = "focus pane up (vim-aware)"
+
+[[keys.command]]
+key = "ctrl+l"
+type = "shell"
+command = "$HOME/bin/herdr-navigate right"
+description = "focus pane right (vim-aware)"
+
+[ui.toast]
+delivery = "system"
+
+[ui.sound]
+enabled = false
+
+[theme]
+name = "nord"
+auto_switch = false

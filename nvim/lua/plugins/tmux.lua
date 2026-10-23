@@ -1,3 +1,23 @@
+-- Inside herdr, move between splits and hand off to the neighbouring herdr pane at the edge.
+-- The herdr side lives in ~/bin/herdr-navigate.
+local function herdr_navigate(wincmd, direction)
+  local win = vim.api.nvim_get_current_win()
+  vim.cmd('wincmd ' .. wincmd)
+  if vim.api.nvim_get_current_win() == win then
+    vim.system({ vim.env.HERDR_BIN_PATH or 'herdr', 'pane', 'focus', '--direction', direction, '--pane', vim.env.HERDR_PANE_ID })
+  end
+end
+
+local function navigate(wincmd, direction, tmux_command)
+  return function()
+    if vim.env.TMUX == nil and vim.env.HERDR_PANE_ID ~= nil then
+      herdr_navigate(wincmd, direction)
+    else
+      vim.cmd(tmux_command)
+    end
+  end
+end
+
 return {
   {
     'alexghergh/nvim-tmux-navigation',
@@ -5,10 +25,10 @@ return {
       disable_when_zoomed = true
     },
     keys = {
-      {'<C-h>', '<cmd>:NvimTmuxNavigateLeft<CR>'},
-      {'<C-j>', '<cmd>:NvimTmuxNavigateDown<CR>'},
-      {'<C-k>', '<cmd>:NvimTmuxNavigateUp<CR>'},
-      {'<C-l>', '<cmd>:NvimTmuxNavigateRight<CR>'},
+      {'<C-h>', navigate('h', 'left', 'NvimTmuxNavigateLeft')},
+      {'<C-j>', navigate('j', 'down', 'NvimTmuxNavigateDown')},
+      {'<C-k>', navigate('k', 'up', 'NvimTmuxNavigateUp')},
+      {'<C-l>', navigate('l', 'right', 'NvimTmuxNavigateRight')},
     }
   },
 }

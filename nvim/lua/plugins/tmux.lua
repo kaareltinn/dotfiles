@@ -18,6 +18,21 @@ local function navigate(wincmd, direction, tmux_command)
   end
 end
 
+-- Tell tmux this pane runs nvim, so its Ctrl-hjkl bindings forward the keys here (see tmux.conf).
+local function set_tmux_is_vim(enabled)
+  if vim.env.TMUX_PANE == nil then
+    return
+  end
+  if enabled then
+    vim.system({ 'tmux', 'set-option', '-p', '-t', vim.env.TMUX_PANE, '@is_vim', '1' })
+  else
+    vim.system({ 'tmux', 'set-option', '-pu', '-t', vim.env.TMUX_PANE, '@is_vim' }):wait()
+  end
+end
+
+vim.api.nvim_create_autocmd({ 'VimEnter', 'VimResume' }, { callback = function() set_tmux_is_vim(true) end })
+vim.api.nvim_create_autocmd({ 'VimLeavePre', 'VimSuspend' }, { callback = function() set_tmux_is_vim(false) end })
+
 return {
   {
     'alexghergh/nvim-tmux-navigation',

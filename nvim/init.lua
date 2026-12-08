@@ -3,6 +3,7 @@
 -- ln -sv ~/work/dotfiles/nvim/lua ~/.config/nvim/lua
 
 require('config.options')
+require('custom.activity-log').setup()
 require('config.mappings').init()
 map = require('config.mappings').map
 require('custom.hotreload')
@@ -82,5 +83,10 @@ local builtin = require('telescope.builtin')
 map('n', 'K', ":execute 'Telescope live_grep default_text=' . expand('<cword>')<cr>")
 
 -- treesitter highlight overwrites
-vim.api.nvim_set_hl(0, "@module.elixir", { link = "Type"})
-vim.api.nvim_set_hl(0, "@string.special.symbol.ruby", { link = "Identifier"})
+-- re-applied on every colorscheme change, because loading a colorscheme clears them
+local function apply_highlight_overwrites()
+  vim.api.nvim_set_hl(0, "@module.elixir", { link = "Type"})
+  vim.api.nvim_set_hl(0, "@string.special.symbol.ruby", { link = "Identifier"})
+end
+apply_highlight_overwrites()
+vim.api.nvim_create_autocmd("ColorScheme", { callback = apply_highlight_overwrites })

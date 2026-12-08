@@ -5,7 +5,7 @@ return {
     init = function()
       require('lualine').setup {
         options = {
-          theme = 'nord',
+          theme = 'auto',
         },
         sections = {
           lualine_c = { {'filename', path=1} },

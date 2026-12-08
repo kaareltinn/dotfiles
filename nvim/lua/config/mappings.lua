@@ -41,6 +41,11 @@ M.toggle_inlay_hints = function()
   vim.notify("Inlay hints: " .. (enabled and " on" or "off"))
 end
 
+M.toggle_wrap = function()
+  vim.wo.wrap = not vim.wo.wrap
+  vim.notify("Wrap: " .. (vim.wo.wrap and " on" or "off"))
+end
+
 -- Example of how to bind it to a key in your init.lua
 -- vim.keymap.set('n', '<leader>w', remove_trailing_whitespace, { noremap = true, desc = "Remove trailing whitespace" })
 
@@ -63,9 +68,8 @@ M.init = function()
   map('', '<C-h>', '<C-w>h')
 
   -- Buffer nav
-  map('', '<leader>d', ':bd!<CR>')
-  map('', '<leader>z', ':bp<CR>')
-  map('', '<leader>x', ':bn<CR>')
+  map('n', 'H', ':bp<CR>', { desc = "Previous buffer" })
+  map('n', 'L', ':bn<CR>', { desc = "Next buffer" })
 
   -- Buffer reloading
   map('', '<leader>rr', ':e!<CR>')
@@ -87,6 +91,7 @@ M.init = function()
   map('n', '<leader>ww', M.remove_trailing_whitespace, { noremap = true, desc = "Remove trailing whitespace" })
   map('n', '<leader>cp', M.copy_relative_path, { noremap = true, desc = "Copy relative file path to clipboard" })
   map('n', '<leader>ih', M.toggle_inlay_hints, { noremap = true, desc = "Toggle inlay hints" })
+  map('n', '<leader>uw', M.toggle_wrap, { noremap = true, desc = "Toggle wrap" })
 
   -- no one is really happy until you have this shortcuts
   vim.cmd([[

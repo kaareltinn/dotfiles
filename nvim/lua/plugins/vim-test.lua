@@ -5,10 +5,10 @@ map('t', '<C-o>', [[<C-\><C-n>]])
 return {
   'vim-test/vim-test',
   keys = {
-    {'<leader>t', '<cmd>TestFile<CR>'},
-    {'<leader>s', '<cmd>TestNearest<CR>'},
-    {'<leader>l', '<cmd>TestLast<CR>'},
-    {'<leader>a', '<cmd>TestSuite<CR>'},
+    {'<leader>tt', '<cmd>TestFile<CR>', desc = 'Test file'},
+    {'<leader>tn', '<cmd>TestNearest<CR>', desc = 'Test nearest'},
+    {'<leader>tl', '<cmd>TestLast<CR>', desc = 'Test last'},
+    {'<leader>ta', '<cmd>TestSuite<CR>', desc = 'Test suite'},
   },
   init = function()
     vim.g['test#strategy'] = 'neovim'

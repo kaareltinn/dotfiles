@@ -1,10 +1,10 @@
 return {
   {
     name = 'kelpie',
-    dir = vim.fn.expand('~/projects/kelpie/priv/nvim');
+    dir = vim.fn.expand('~/.local/share/kelpie/nvim');
     main = 'kelpie',
     opts = {
-     command = vim.fn.expand('~/projects/kelpie/kelpie'),
+     command = 'kelpie',
      submit = false,
    },
 

@@ -4,7 +4,34 @@ onboarding = false
 prefix = "ctrl+a"
 # prefix+g is taken by the file picker below
 goto = "prefix+space"
+# tmux: bind r source-file ~/.tmux.conf
+reload_config = "prefix+r"
+# tmux: bind / split-window -h (side by side) and bind - split-window -v (stacked)
+split_vertical = "prefix+/"
+split_horizontal = "prefix+minus"
+# tmux: bind -r H/J/K/L resize-pane -[LDRU] 5. Shift+hjkl default to pane swap in
+# herdr, so the swaps are given up to keep the tmux resize muscle memory.
+resize_pane_left = "prefix+shift+h"
+resize_pane_down = "prefix+shift+j"
+resize_pane_up = "prefix+shift+k"
+resize_pane_right = "prefix+shift+l"
+swap_pane_left = ""
+swap_pane_down = ""
+swap_pane_up = ""
+swap_pane_right = ""
+# tmux: bind -n C-\ select-pane -l (nvim maps no C-\, so no vim-aware wrapper needed)
+last_pane = "ctrl+backslash"
+# Navigate mode (prefix+w): j/k move through sidebar workspaces like a vim list;
+# pane up/down move to ctrl+j/k so they don't compete. h/l still focus panes.
+navigate_workspace_down = "j"
+navigate_workspace_up = "k"
+navigate_pane_down = "ctrl+j"
+navigate_pane_up = "ctrl+k"
 
+# tmux: bind C-a send-prefix — herdr sends a literal prefix key when the
+# prefix is pressed twice, so no binding is needed.
+
+# tmux: bind g display-popup -E "~/bin/pick-files"
 [[keys.command]]
 key = "prefix+g"
 type = "popup"

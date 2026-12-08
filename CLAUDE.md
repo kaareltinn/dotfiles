@@ -1,10 +1,11 @@
 # CLAUDE.md - Development Guidelines
 
 ## Test Commands
-- Run test file: `<leader>t` (nvim)
-- Run nearest test: `<leader>s` (nvim)
-- Run last test: `<leader>l` (nvim)
-- Run test suite: `<leader>a` (nvim)
+- Run test file: `<leader>tt` (nvim)
+- Run nearest test: `<leader>tn` (nvim)
+- Run last test: `<leader>tl` (nvim)
+- Run test suite: `<leader>ta` (nvim)
+- nvim config keymap tests: `nvim --headless -c 'luafile nvim/tests/keymaps_test.lua'`
 - Ruby: `bundle exec rspec [file]`
 - Elixir: `mix test [file:line]`
 - Python: `pytest tests/path/to/test_file.py`

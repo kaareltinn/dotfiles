@@ -39,8 +39,12 @@ for cmd in fzf fd bat; do
   fi
 done
 
-# Get pane info (herdr popup or tmux popup)
-if [ -n "$HERDR_ACTIVE_PANE_ID" ]; then
+# Get pane info (Rex floating pane, herdr popup or tmux popup)
+if [ -n "$PICK_FILES_TARGET_BLOCK" ]; then
+  # Rex's pick_files action starts this in the target terminal's directory
+  pane_dir="$PWD"
+  pane_id="$PICK_FILES_TARGET_BLOCK"
+elif [ -n "$HERDR_ACTIVE_PANE_ID" ]; then
   pane_dir="$HERDR_ACTIVE_PANE_CWD"
   pane_id="$HERDR_ACTIVE_PANE_ID"
 else
@@ -78,7 +82,9 @@ selected_files=$(
 
 if [ -n "$selected_files" ]; then
   files_oneline=$(echo "$selected_files" | tr '\n' ' ' | sed 's/ $//')
-  if [ -n "$HERDR_ACTIVE_PANE_ID" ]; then
+  if [ -n "$PICK_FILES_TARGET_BLOCK" ]; then
+    rex block call -b "$pane_id" write "$(jq -n --arg data "$files_oneline" '{data: $data}')" >/dev/null
+  elif [ -n "$HERDR_ACTIVE_PANE_ID" ]; then
     "${HERDR_BIN_PATH:-herdr}" pane send-text "$pane_id" "$files_oneline" >/dev/null
   else
     tmux send-keys -t "$pane_id" "$files_oneline"
